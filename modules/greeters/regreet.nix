@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [ ./greetd.nix ];
@@ -27,6 +27,15 @@
       GTK.application_prefer_dark_theme = true;
     };
   };
+
+  # Fix greeter not using primary screen
+  services.greetd.settings.default_session.command =
+    "${pkgs.dbus}/bin/dbus-run-session ${lib.getExe pkgs.sway} --config /etc/greetd/sway-regreet.conf";
+
+  environment.etc."greetd/sway-regreet.conf".text = ''
+    output DP-2 disable
+    exec ${lib.getExe config.programs.regreet.package}
+  '';
 
   # Bundle wallpaper in the store, since greeter runs as its own user and cannot read $HOME.
   environment.etc."greetd/wallpaper.png".source =
