@@ -23,6 +23,7 @@
     (paths.modules + /remote-builders.nix)
 
     (paths.apps + /ollama.nix)
+    (paths.apps + /whisper-dictation.nix)
 
     (paths.profiles + /generic.nix)
     (paths.profiles + /development.nix)
