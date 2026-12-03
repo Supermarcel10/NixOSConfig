@@ -12,7 +12,9 @@
     (paths.hardware + /storage.nix)    # I/O scheduler, dirty page tuning
     (paths.hardware + /audio.nix)      # Audio latency optimization
 
-    (paths.desktop_environments + /kde_plasma/environment.nix)
+    (paths.desktop_environments + /hyprland/environment.nix)
+    (paths.desktop_environments + /hyprland/quickshell.nix)
+    (paths.greeters + /regreet.nix)
 
     (paths.modules + /configuration.nix)
     (paths.modules + /aliases.nix)
@@ -22,7 +24,6 @@
     (paths.modules + /cross-compilation.nix)
     (paths.modules + /remote-builders.nix)
 
-    (paths.apps + /ollama.nix)
     (paths.apps + /whisper-dictation.nix)
 
     (paths.profiles + /generic.nix)
@@ -50,6 +51,23 @@
     layout = "pl";
     variant = "";
   };
+
+  # =========
+  # TEMPORARY TO BE REMOVED
+  # =========
+  programs.ssh.askPassword = "";
+
+  # KDE apps kept until Hyprland-native replacements
+  environment.systemPackages = with pkgs; [
+    kdePackages.ark # Archives/Extraction
+    kdePackages.gwenview # Images
+    kdePackages.okular # PDFs
+    kdePackages.ktexteditor # KATE text editor
+  ];
+
+  # =========
+  # END REMOVAL
+  # =========
 
   # Configure console keymap
   console.keyMap = "pl2";

@@ -13,9 +13,13 @@
       url = "git+file:./skills";
       flake = false;
     };
+    hyprland-configs = {
+      url = "git+file:./modules/desktop_environments/hyprland/configs";
+      flake = false;
+    };
     agenix.url = "github:ryantm/agenix";
     dzgui-flake.url = "github:jiriks74/dzgui.flake";
-    lightcraft.url = "github:storytold/lightcraft/v0.20.0";
+    lightcraft.url = "github:storytold/lightcraft/v0.21.1";
     lightcraft.inputs.nixpkgs.follows = "nixpkgs-unstable";
     whisper-dictation.url = "github:jacopone/whisper-dictation";
     whisper-dictation.inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -43,6 +47,7 @@
       nixos-raspberrypi,
       secrets,
       skills,
+      hyprland-configs,
       agenix,
       dzgui-flake,
       nix-gaming,
@@ -54,12 +59,14 @@
         modules = ./modules;
         hardware = paths.modules + /hardware;
         desktop_environments = paths.modules + /desktop_environments;
+        greeters = paths.modules + /greeters;
 
         apps = ./apps;
         profiles = ./profiles;
 
         secrets = secrets;
         skills = skills;
+        hyprland_configs = hyprland-configs;
       };
 
       rpiNodes = import (paths.hosts + /rpi5/nodes.nix);

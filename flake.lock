@@ -252,6 +252,22 @@
         "type": "github"
       }
     },
+    "hyprland-configs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795264400,
+        "narHash": "sha256-bROdJFzcZ4HyeJz39skDaROKahFEwoy2IORLiMThHEE=",
+        "ref": "refs/heads/main",
+        "rev": "1de39cd0fbc5d2d96f1da06855d68fe4f7fb61b0",
+        "revCount": 2,
+        "type": "git",
+        "url": "file:./modules/desktop_environments/hyprland/configs"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:./modules/desktop_environments/hyprland/configs"
+      }
+    },
     "lightcraft": {
       "inputs": {
         "craft-fonts": "craft-fonts",
@@ -260,16 +276,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1794223939,
-        "narHash": "sha256-3Yi52TE4/XyoBDmDI5SoHtwnSsG7g7nTj+bkgq2eoZY=",
+        "lastModified": 1794452105,
+        "narHash": "sha256-2iqJCmah1bEVCxQ1VeiPWuhuHcR6U6gj6BYYUu4EcsY=",
         "owner": "storytold",
         "repo": "lightcraft",
-        "rev": "192ff72923c39e6623f2c7ff67ab3a119deb8071",
+        "rev": "361e3bc0c838ffe5e5cea515b1fe5b71951989c6",
         "type": "github"
       },
       "original": {
         "owner": "storytold",
-        "ref": "v0.20.0",
+        "ref": "v0.21.1",
         "repo": "lightcraft",
         "type": "github"
       }
@@ -458,6 +474,7 @@
       "inputs": {
         "agenix": "agenix",
         "dzgui-flake": "dzgui-flake",
+        "hyprland-configs": "hyprland-configs",
         "lightcraft": "lightcraft",
         "nix-gaming": "nix-gaming",
         "nixos-raspberrypi": "nixos-raspberrypi",
