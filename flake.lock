@@ -252,6 +252,22 @@
         "type": "github"
       }
     },
+    "hyprland-configs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795264400,
+        "narHash": "sha256-bROdJFzcZ4HyeJz39skDaROKahFEwoy2IORLiMThHEE=",
+        "ref": "refs/heads/main",
+        "rev": "1de39cd0fbc5d2d96f1da06855d68fe4f7fb61b0",
+        "revCount": 2,
+        "type": "git",
+        "url": "file:///home/marcel/.nixos/modules/desktop_environments/hyprland/configs"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/marcel/.nixos/modules/desktop_environments/hyprland/configs"
+      }
+    },
     "lightcraft": {
       "inputs": {
         "craft-fonts": "craft-fonts",
@@ -458,12 +474,46 @@
       "inputs": {
         "agenix": "agenix",
         "dzgui-flake": "dzgui-flake",
+        "hyprland-configs": "hyprland-configs",
         "lightcraft": "lightcraft",
         "nix-gaming": "nix-gaming",
         "nixos-raspberrypi": "nixos-raspberrypi",
         "nixpkgs": "nixpkgs_5",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "secrets": "secrets",
+        "skills": "skills",
         "whisper-dictation": "whisper-dictation"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1781206406,
+        "narHash": "sha256-KzXwFJCe7api0DXt+EclhaVVJ+IqgROVG+4kUOsvDbo=",
+        "rev": "c874152639acdbc0ee015b70274e5a269981a244",
+        "revCount": 8,
+        "type": "git",
+        "url": "file:///home/marcel/.nixos/secrets"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/marcel/.nixos/secrets"
+      }
+    },
+    "skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797173678,
+        "narHash": "sha256-9dqFmb228rVofjgbDFrnqYEZpCBgJtds9JKZLWlV7hk=",
+        "ref": "refs/heads/main",
+        "rev": "f18d9bd2c0ca2cf9735fe94abf819a6379b4429c",
+        "revCount": 8,
+        "type": "git",
+        "url": "file:///home/marcel/.nixos/skills"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/marcel/.nixos/skills"
       }
     },
     "systems": {
