@@ -5,14 +5,6 @@
     nixos-raspberrypi = {
       url = "github:nvmd/nixos-raspberrypi/main";
     };
-    secrets = {
-      url = "git+file:./secrets";
-      flake = false;
-    };
-    skills = {
-      url = "git+file:./skills";
-      flake = false;
-    };
     agenix.url = "github:ryantm/agenix";
     dzgui-flake.url = "github:jiriks74/dzgui.flake";
     lightcraft.url = "github:storytold/lightcraft/v0.20.0";
@@ -41,8 +33,6 @@
       nixpkgs,
       nixpkgs-unstable,
       nixos-raspberrypi,
-      secrets,
-      skills,
       agenix,
       dzgui-flake,
       nix-gaming,
@@ -58,8 +48,8 @@
         apps = ./apps;
         profiles = ./profiles;
 
-        secrets = secrets;
-        skills = skills;
+        secrets = ./secrets;
+        skills = ./skills;
       };
 
       rpiNodes = import (paths.hosts + /rpi5/nodes.nix);
