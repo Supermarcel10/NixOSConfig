@@ -3,7 +3,6 @@
 {
   environment.systemPackages = with pkgs; [
     # JetBrains IDEs
-    jetbrains.rider
     jetbrains.idea
 
     # Zed IDE
