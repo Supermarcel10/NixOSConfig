@@ -26,6 +26,7 @@
     # Pinned to revision before DXVK 3.0 / Wine-TKG 11.16 which breaks
     # ON1 Photo RAW on RDNA4 (RX 9070 XT) with Mesa 26.1.x.
     nix-gaming.url = "github:fufexan/nix-gaming/0c680d0426cf04641f718d083bd352e20bc3e0dc";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
   };
 
   nixConfig = {
@@ -118,6 +119,9 @@
           modules = [
             (paths.hosts + /marcel-pc/configuration.nix)
             agenix.nixosModules.default
+            inputs.chaotic.nixosModules.nyx-cache
+            inputs.chaotic.nixosModules.nyx-overlay
+            inputs.chaotic.nixosModules.nyx-registry
             (paths.apps + /lightcraft.nix)
             { lightcraft.enable = true; }
             (
