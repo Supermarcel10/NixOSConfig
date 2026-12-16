@@ -38,7 +38,7 @@
 
   networking.hostName = "marcel-pc";
 
-  boot.kernelPackages = pkgs.linuxPackages_6_18;
+  boot.kernelPackages = pkgs.linuxPackages_cachyos;
 
   # NixOS Rebuild Limits
   nix.settings = {

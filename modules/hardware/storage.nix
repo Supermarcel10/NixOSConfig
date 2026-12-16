@@ -10,7 +10,8 @@
 
   # I/O Scheduler Configuration
   services.udev.extraRules = ''
-    # Bypass scheduler for maximum throughput on NVMe drives
-    SUBSYSTEM=="block",ATTR{queue/rotational}=="0",ATTR{queue/scheduler}="none"
+
+    # !! detached so ADIOS 3.3.0 / BFQ / mq-deadline defaults from cachyos apply. !!
+    # SUBSYSTEM=="block",ATTR{queue/rotational}=="0",ATTR{queue/scheduler}="none"
   '';
 }
