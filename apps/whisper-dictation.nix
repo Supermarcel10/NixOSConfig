@@ -1,7 +1,26 @@
-{ pkgs, inputs, ... }:
+{ pkgs, lib, unstable, inputs, ... }:
 
 let
   wd-pkg = inputs.whisper-dictation.packages.${pkgs.stdenv.hostPlatform.system}.whisper-dictation-vulkan;
+
+  # Workaround to upstream packaging issue.inherit
+  # Tracked upstream as jacopone/whisper-dictation#6, with the same fix in
+  # PR #7 (https://github.com/jacopone/whisper-dictation/pull/7). 
+  gi-typelib-path = lib.makeSearchPath "lib/girepository-1.0" (with unstable; [
+    gobject-introspection
+    gtk4
+    graphene
+    pango.out
+    gdk-pixbuf
+    harfbuzz
+    glib.out
+  ]);
+
+  whisperModelName = "base";
+  whisperModel = pkgs.fetchurl {
+    url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-${whisperModelName}.bin";
+    hash = "sha256-YO1bw90U7qhWST0zQ0m0BXgt3K8AKNS130CINF+6Lv4=";
+  };
 
   defaultConfig = ''
     hotkey:
@@ -12,7 +31,7 @@ let
     input_device: null
 
     whisper:
-      model: base
+      model: ${whisperModelName}
       language: en
       threads: 4
       use_gpu: true
@@ -56,6 +75,7 @@ in
     };
     environment = {
       PYTHONUNBUFFERED = "1";
+      GI_TYPELIB_PATH = gi-typelib-path;
     };
   };
 
@@ -67,5 +87,9 @@ in
       cat > "$cfg" <<'EOF'
     ${defaultConfig}EOF
     fi
+
+    modelDir="$HOME/.local/share/whisper/models"
+    mkdir -p "$modelDir"
+    ln -sfn ${whisperModel} "$modelDir/ggml-${whisperModelName}.bin"
   '';
 }
