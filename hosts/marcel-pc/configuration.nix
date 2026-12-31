@@ -94,6 +94,21 @@
     "z /etc/nixos/secrets/** 0775 root secret-manager -"
   ];
 
+  # Age identity
+  age.identityPaths = [ "/home/marcel/.age/key.txt" ];
+
+  # Google Gmail MCP OAuth Client
+  age.secrets.google-gmail-client-id = {
+    file = paths.secrets + "/google-gmail-client-id.age";
+    owner = "marcel";
+    mode = "0400";
+  };
+  age.secrets.google-gmail-client-secret = {
+    file = paths.secrets + "/google-gmail-client-secret.age";
+    owner = "marcel";
+    mode = "0400";
+  };
+
   # DO NOT CHANGE STATE WITHOUT READING DOCS!
   system.stateVersion = "24.11";
 }

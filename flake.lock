@@ -558,10 +558,10 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1781206406,
-        "narHash": "sha256-KzXwFJCe7api0DXt+EclhaVVJ+IqgROVG+4kUOsvDbo=",
-        "rev": "c874152639acdbc0ee015b70274e5a269981a244",
-        "revCount": 8,
+        "lastModified": 1798729046,
+        "narHash": "sha256-wUe9V2sZdUTzkaZjLkhBcTPzCZ/7epKrtjbQ9oXBReE=",
+        "rev": "e4ca035d42fe4f6f22dbdc8b7ed44dc45ae5e378",
+        "revCount": 9,
         "type": "git",
         "url": "file:///home/marcel/.nixos/secrets"
       },
